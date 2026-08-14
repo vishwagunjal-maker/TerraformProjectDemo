@@ -1,2 +1,0 @@
-# TerraformProjectDemo
-Terraform project
