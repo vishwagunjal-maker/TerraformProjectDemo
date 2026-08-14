@@ -1,2 +1,2 @@
-# Terraformproject
+# TerraformProjectDemo
 Terraform project
