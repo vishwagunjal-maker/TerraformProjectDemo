@@ -1,73 +1,89 @@
-# OCI Terraform Project
+# OCI VDI Terraform Project
 
-This project demonstrates how to create and manage an **Oracle Cloud Infrastructure (OCI)** instance using **Terraform**.  
-It is organized into separate files for clarity: provider setup, instance creation, hardware upgrades, and disk resizing.
+This project demonstrates how to create and manage a **Virtual Desktop Infrastructure (VDI)** environment in **Oracle Cloud Infrastructure (OCI)** using **Terraform**.  
+It is designed to run entirely within **Always Free resources**, making it safe for learning and experimentation without incurring costs.
 
 ---
 
 ## 📂 Project Structure
 
-oci-terraform-instance/
+oci-vdi-terraform/
 │
-├── provider.tf         # Provider configuration (uses variables)
-├── variables.tf        # Centralized variable definitions
-├── terraform.tfvars    # Actual values for variables
-├── main.tf             # Base instance definition
-├── CPUs&RAMChanges.tf  # Hardware (CPU/RAM/shape) updates
-└── disk.tf             # Boot volume resize
-
-
-
----
-
-## 🔑 provider.tf
-Defines the OCI provider and authentication details (tenancy, user, fingerprint, private key, region).
+├── terraform.tfvars          # Authentication and compartment values (tenancy OCID, compartment OCID, SSH key)
+├── variables.tf              # Centralized variable definitions (VCN CIDR, OS image, shapes, LB bandwidth)
+├── network.tf                # Networking setup: VCN, Internet Gateway, Route Table, Subnet, Security List
+├── datasources.tf            # Data lookups: availability domains, latest OS images
+├── compute.tf                # Compute instances (Always Free micro VMs) with SSH and cloud-init
+├── loadbalancer.tf           # Flexible load balancer (Always Free, 10 Mbps) with backend set and listener
+├── resize_instance.tf        # (Optional) Resize instance shape — Always Free compliant
+└── resize_boot_volume.tf     # (Optional) Resize boot volume — within Always Free storage quota
 
 ---
 
-## 🖥 main.tf
-Creates the initial compute instance with:
-- Availability domain
-- Compartment ID
-- Shape (default VM size)
-- Subnet ID
-- Image ID (OS image)
-- SSH key for login
+## 🔑 terraform.tfvars
+Stores sensitive values and environment‑specific configuration:
+- Tenancy OCID
+- Compartment OCID
+- Path to SSH public key
 
 ---
 
-## ⚙️ CPUs&RAMChanges.tf
-Updates the **shape** of the existing instance to increase CPU/RAM.  
-Example: change from `VM.Standard.E2.1` (1 OCPU, 8 GB RAM) to `VM.Standard.E4.2` (2 OCPUs, 32 GB RAM).
+## ⚙️ variables.tf
+Defines reusable variables with defaults:
+- VCN CIDR and DNS labels
+- OS image (Oracle Linux 7.9)
+- Instance shape (`VM.Standard.E2.1.Micro`, Always Free)
+- Load balancer bandwidth (10 Mbps min/max)
 
 ---
 
-## 💾 disk.tf
-Resizes the **boot volume** to increase disk size.  
-Example: expand from 50 GB to 100 GB.
+## 🌐 network.tf
+Builds the networking foundation:
+- Virtual Cloud Network (VCN)
+- Internet Gateway for public access
+- Route Table with default route to IGW
+- Regional Subnet (Always Free compliant)
+- Security List allowing:
+  - SSH (22)
+  - HTTP (80)
+  - Optional RDP (3389) / VNC (5900) for desktop access
 
 ---
 
-## 🚀 Usage (Windows PowerShell)
+## 📊 datasources.tf
+Fetches dynamic OCI data:
+- Availability Domains (ADs)
+- Latest compatible OS images for chosen shape and OS version
 
-1. Initialize Terraform:
-   ```powershell
-terraform init
-terraform validate
-terraform plan
-terraform apply
-terraform plan -target=oci_core_instance.resize_instance
-terraform apply -target=oci_core_instance.resize_instance
-terraform plan -target=oci_core_boot_volume.resize_boot_volume
-terraform apply -target=oci_core_boot_volume.resize_boot_volume
-df -h
+---
 
-Here are some frequently used shapes you can set in hardware.tf:
+## 🖥 compute.tf
+Creates two Always Free compute instances:
+- Shape: `VM.Standard.E2.1.Micro`
+- Boot volumes: 50 GB each (within free quota)
+- Public IP assignment
+- SSH key injection
+- Optional cloud‑init script (`web-script.sh`) for automation
 
-Shape	OCPUs	Memory (GB)	Notes
-VM.Standard.E2.1	1	8	Entry-level, low cost
-VM.Standard.E2.2	2	16	Balanced small workloads
-VM.Standard.E4.2	2	32	Good for medium workloads
-VM.Standard.E4.4	4	64	Larger apps, databases
-VM.Standard.E4.8	8	128	Heavy workloads, analytics
-VM.Standard.E3.Flex	1–64	1–1024	Flexible OCPU & memory scaling
+---
+
+## ⚖️ loadbalancer.tf
+Deploys an Always Free flexible load balancer:
+- Shape: flexible, 10 Mbps bandwidth
+- Listener on port 80 (HTTP)
+- Backend set with round‑robin policy
+- Health checker on `/`
+- Registers both compute instances as backends
+
+---
+
+## 🔄 resize_instance.tf
+Resizes the compute instance shape.  
+This file is **for learning purposes only** — Always Free instances cannot be resized in place, but the configuration demonstrates how to modify the shape attribute.
+
+Example:
+```hcl
+resource "oci_core_instance" "resize_instance" {
+  id    = oci_core_instance.web-01.id
+  shape = "VM.Standard.E2.1.Micro"  # Always Free eligible shape
+}

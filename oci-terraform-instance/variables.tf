@@ -1,42 +1,58 @@
-variable "tenancy_ocid" {
-  description = "OCI Tenancy OCID"
+#Descriptions
+• Declares all variables used across modules.
+• Provides defaults for VCN CIDR, DNS labels, OS image, compute shape, and load balancer bandwidth.
+• Ensures reusability and easy customization.
+
+
+# Data from terraform.tfvars file
+variable "tenancy_ocid" {}
+variable "compartment_ocid" {}
+variable "ssh_public_key" {}
+
+# Choose an Availability Domain
+variable "AD" {
+  default = "1"
 }
 
-variable "user_ocid" {
-  description = "OCI User OCID"
+# VCN variables
+variable "vcn_cidr" {
+  default = "10.0.0.0/16"
 }
 
-variable "fingerprint" {
-  description = "API Key Fingerprint"
+variable "vcn_dns_label" {
+  description = "VCN DNS Label"
+  default     = "vcn01"
 }
 
-variable "private_key_path" {
-  description = "Path to private API key"
-  default     = "C:\\Users\\<YourName>\\.oci\\oci_api_key.pem"
+variable "dns_label" {
+  description = "Subnet DNS Label"
+  default     = "subnet"
 }
 
-variable "region" {
-  description = "OCI Region"
-  default     = "ap-hyderabad-1"
+# OS Image
+variable "image_operating_system" {
+  default = "Oracle Linux"
 }
 
-variable "compartment_ocid" {
-  description = "Compartment OCID"
+variable "image_operating_system_version" {
+  default = "7.9"
 }
 
-variable "availability_domain" {
-  description = "Availability Domain"
+# Compute Shape
+
+variable "instance_shape" {
+  description = "Instance Shape"
+  default     = "VM.Standard.E2.1.Micro"
 }
 
-variable "subnet_ocid" {
-  description = "Subnet OCID"
+# Load Balancer Shape
+
+variable "load_balancer_min_band" {
+  description = "Load Balancer Min Band"
+  default     = "10"
 }
 
-variable "image_ocid" {
-  description = "Image OCID (OS image)"
-}
-
-variable "ssh_public_key_path" {
-  description = "Path to SSH public key"
-  default     = "C:/Users/<YourName>/.ssh/id_rsa.pub"
+variable "load_balancer_max_band" {
+  description = "Load Balancer Max Band"
+  default     = "10"
 }
