@@ -1,8 +1,8 @@
 #Descriptions
-• Creates an Always Free flexible load balancer (10 Mbps).
-• Configures backend set, health checker, listener (HTTP/80).
-• Registers both compute instances as backends.
-• Provides high availability and single endpoint for web traffic.
+Creates an Always Free flexible load balancer (10 Mbps).
+Configures backend set, health checker, listener (HTTP/80).
+Registers both compute instances as backends.
+Provides high availability and single endpoint for web traffic.
 
 resource "oci_load_balancer_load_balancer" "lb" {
   compartment_id = var.compartment_ocid

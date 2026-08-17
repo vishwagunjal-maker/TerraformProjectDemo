@@ -1,7 +1,7 @@
 #Descriptions
-• Declares all variables used across modules.
-• Provides defaults for VCN CIDR, DNS labels, OS image, compute shape, and load balancer bandwidth.
-• Ensures reusability and easy customization.
+Declares all variables used across modules.
+Provides defaults for VCN CIDR, DNS labels, OS image, compute shape, and load balancer bandwidth.
+Ensures reusability and easy customization.
 
 
 # Data from terraform.tfvars file

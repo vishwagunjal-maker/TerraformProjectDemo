@@ -1,7 +1,7 @@
 #Descriptions
-• Creates the VCN (Virtual Cloud Network), Internet Gateway, Route Table, Subnet, and Security List.
-• Subnet is regional (Always Free compliant).
-• Security list allows SSH (22), HTTP (80), and optional RDP (3389)/VNC (5900) for VDI access.
+Creates the VCN (Virtual Cloud Network), Internet Gateway, Route Table, Subnet, and Security List.
+Subnet is regional (Always Free compliant).
+ecurity list allows SSH (22), HTTP (80), and optional RDP (3389)/VNC (5900) for VDI access.
 
 resource "oci_core_virtual_network" "vcn" {
   compartment_id = var.compartment_ocid

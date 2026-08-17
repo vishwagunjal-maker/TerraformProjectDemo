@@ -1,8 +1,8 @@
 #Descriptions
-• Defines two Always Free compute instances (VM.Standard.E2.1.Micro).
-• Attaches them to the subnet with public IPs.
-• Injects SSH keys and optional cloud‑init script (web-script.sh).
-• Boot volumes sized at 50 GB each (within Always Free quota).
+Defines two Always Free compute instances (VM.Standard.E2.1.Micro).
+Attaches them to the subnet with public IPs.
+Injects SSH keys and optional cloud‑init script (web-script.sh).
+Boot volumes sized at 50 GB each (within Always Free quota).
 
 data "template_file" "user_data" {
   template = file("web-script.sh")

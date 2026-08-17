@@ -1,11 +1,11 @@
 # Description:
-# Demonstrates how to increase the boot volume size of an existing
-# compute instance. This references the boot volume attached to "web-01".
+Demonstrates how to increase the boot volume size of an existing
+compute instance. This references the boot volume attached to "web-01".
 #
 # ✅ Always Free compliant:
-# - Expanding from 50 GB to 100 GB is safe.
-# - Total block volume quota = 200 GB (this project uses 100 GB).
-# - Resizing is cost-free as long as quota is not exceeded.
+Expanding from 50 GB to 100 GB is safe.
+Total block volume quota = 200 GB (this project uses 100 GB).
+Resizing is cost-free as long as quota is not exceeded.
 ----------------------------------------------------------
 
 # Resize Boot Volume (Always Free compliant)

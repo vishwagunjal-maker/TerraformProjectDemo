@@ -1,7 +1,7 @@
 
 #Descriptions
-• Holds sensitive and environment‑specific values (tenancy OCID, compartment OCID, SSH key path).
-• Keeps credentials/config separate from code for cleaner management.
+Holds sensitive and environment‑specific values (tenancy OCID, compartment OCID, SSH key path).
+Keeps credentials/config separate from code for cleaner management.
 
 # Authentication
 tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaa4adejmgfq5wx6yx26futi52lq7muifbcjnt7bpqrt4mc7xm72roa"
